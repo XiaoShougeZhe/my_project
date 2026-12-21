@@ -23,3 +23,7 @@ app.include_router(users.router)
 @app.get("/")
 def root():
     return {"message": "Hello, World"}
+
+@app.get("/")
+def root():
+    return {"message": "Hey, bro. How are you?"}
