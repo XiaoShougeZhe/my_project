@@ -8,13 +8,13 @@ load_dotenv()
 
 db_url = os.getenv("DATABASE_URL")
 if db_url and db_url.startswith("postgresql://"):
-    db_url = db_url.replace("postgresql://", "postgreqls+psycopg://", 1)
-print("DATABASE_URL =", os.getenv("DATABASE_URL"))
-SQLALCHEMY_DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://postgres:4elovek756@localhost:5432/my_project_db")
+    db_url = db_url.replace("postgresql://", "postgresql+psycopg://", 1)
+print("DATABASE_URL =", db_url)
 
-SQLALCHEMY_DATABASE_URL = "postgresql://postgres:4elovek756@localhost:5432/my_project_db"
+SQLALCHEMY_DATABASE_URL = db_url
 engine = create_engine(SQLALCHEMY_DATABASE_URL)
-
+SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
+Base = declarative_base()
 
 def get_db():
     db = SessionLocal()
